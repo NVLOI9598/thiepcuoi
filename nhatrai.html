@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Thiệp Cưới Nhà Trai | Văn Lợi &amp; Quỳnh Trang</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js phát giai điệu Cưới Nhau Đi (Yes I Do) làm nhạc gốc -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Google Fonts sang trọng hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --crimson-deep: #380006;
+      --crimson-royal: #6e0411;
+      --gold-light: #fce694;
+      --gold-mid: #d4af37;
+      --ivory-paper: #f7f4ef;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: #380006;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html.pseudo-fullscreen,
+    html.pseudo-fullscreen body {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      z-index: 99999 !important;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-calligraphy {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+    }
+
+    @keyframes goldFoilShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .couple-name-luxury {
+      background: linear-gradient(
+        115deg,
+        #d4af37 0%,
+        #fff5c0 24%,
+        #f7d060 45%,
+        #ffffff 52%,
+        #e6be44 62%,
+        #9e6f14 82%,
+        #fce694 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldFoilShimmer 5s ease-in-out infinite;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(252, 230, 148, 0.28));
+    }
+
+    .text-gold-foil {
+      background: linear-gradient(135deg, #fce694 0%, #d4af37 48%, #fff3b8 60%, #aa771c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.22);
+    }
+
+    .bg-royal-velvet {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(152, 12, 28, 0.78) 0%, rgba(74, 2, 10, 0.94) 58%, #290004 100%);
+    }
+
+    .royal-card {
+      background: linear-gradient(165deg, rgba(104, 6, 18, 0.92) 0%, rgba(56, 0, 7, 0.96) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.7),
+        inset 0 0 28px rgba(212, 175, 55, 0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .ivory-card {
+      background: linear-gradient(180deg, #faf8f5 0%, #f1ece4 100%);
+      border: 1.5px solid #d4af37;
+      color: #5c0610;
+      box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 6px #faf8f5,
+        inset 0 0 0 7px rgba(110, 4, 17, 0.28);
+    }
+
+    .ornate-inner-border {
+      border: 1px solid rgba(252, 230, 148, 0.35);
+    }
+
+    .btn-gold-shimmer {
+      background: linear-gradient(135deg, #b8860b 0%, #f3d066 50%, #aa771c 100%);
+      color: #2c0004;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-gold-shimmer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(252, 230, 148, 0.45);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(252, 230, 148, 0.5), 0 12px 30px rgba(0, 0, 0, 0.7);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 15px rgba(252, 230, 148, 0), 0 16px 36px rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    .wax-seal-btn {
+      animation: sealPulse 2.4s infinite ease-in-out;
+      background: radial-gradient(circle at 35% 30%, #fce694 0%, #d4af37 55%, #8a5a10 100%);
+    }
+
+    #intro-curtain {
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #intro-curtain.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    #pages-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--app-height, 100dvh);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .wedding-scroll-container {
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: max(3.6rem, calc(env(safe-area-inset-top) + 2.8rem));
+      padding-bottom: max(3.5rem, calc(env(safe-area-inset-bottom) + 2.5rem));
+      padding-left: max(0.85rem, env(safe-area-inset-left));
+      padding-right: max(0.85rem, env(safe-area-inset-right));
+    }
+  </style>
+</head>
+<body class="bg-royal-velvet text-amber-50 select-none">
+
+  <!-- Canvas Trái Tim Bay Nhẹ -->
+  <canvas id="petal-canvas" class="fixed inset-0 pointer-events-none z-20"></canvas>
+
+  <!-- Hoa Văn Góc Hoàng Gia -->
+  <div class="fixed inset-0 pointer-events-none z-10 overflow-hidden opacity-45">
+    <svg class="w-20 h-20 sm:w-32 sm:h-32 absolute top-1 left-1 text-amber-300" viewBox="0 0 100 100" fill="none">
+      <path d="M5 5 H60 M5 5 V60 M14 14 H45 M14 14 V45 M5 28 C20 28 28 20 28 5" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+    </svg>
+    <svg class="w-20 h-20 sm:w-32 sm:h-32 absolute top-1 right-1 text-amber-300 transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+      <path d="M5 5 H60 M5 5 V60 M14 14 H45 M14 14 V45 M5 28 C20 28 28 20 28 5" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+    </svg>
+    <svg class="w-20 h-20 sm:w-32 sm:h-32 absolute bottom-1 left-1 text-amber-300 transform scale-y-[-1]" viewBox="0 0 100 100" fill="none">
+      <path d="M5 5 H60 M5 5 V60 M14 14 H45 M14 14 V45 M5 28 C20 28 28 20 28 5" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+    </svg>
+    <svg class="w-20 h-20 sm:w-32 sm:h-32 absolute bottom-1 right-1 text-amber-300 transform scale-[-1]" viewBox="0 0 100 100" fill="none">
+      <path d="M5 5 H60 M5 5 V60 M14 14 H45 M14 14 V45 M5 28 C20 28 28 20 28 5" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- Nhãn Phiên Bản Nhà Trai (Góc Trên Bên Trái) -->
+  <div class="fixed top-3 left-3 sm:top-4 sm:left-4 z-40 flex items-center rounded-full royal-card px-3 py-1.5 text-[11px] font-semibold text-amber-200">
+    <span>🤵 Lễ Thành Hôn • Nhà Trai</span>
+  </div>
+
+  <!-- Thanh Điều Khiển Nổi (Nhạc + Toàn Màn Hình + Tùy Chỉnh Ẩn Mặc Định) -->
+  <div class="fixed top-3 right-3 sm:top-4 sm:right-4 z-40 flex items-center gap-2">
+    <button id="music-toggle-btn" onclick="toggleBackgroundMusic()" title="Bật / Tắt Nhạc Nền"
+      class="flex items-center gap-2 px-3 py-1.5 rounded-full royal-card text-amber-200 hover:text-white text-xs font-medium transition cursor-pointer">
+      <span id="music-icon" class="text-sm">🎵</span>
+      <span id="music-label" class="hidden sm:inline max-w-[190px] truncate">Cưới Nhau Đi (Yes I Do)</span>
+    </button>
+
+    <button id="fullscreen-toggle-btn" onclick="toggleFullScreenMode()" title="Toàn Màn Hình"
+      class="flex items-center justify-center w-8 h-8 rounded-full royal-card text-amber-200 hover:text-white text-xs font-medium transition cursor-pointer">
+      <span id="fullscreen-icon">⛶</span>
+    </button>
+  </div>
+
+  <!-- MÀN HÌNH PHONG BÌ MỞ THIỆP NHÀ TRAI -->
+  <div id="intro-curtain" class="fixed inset-0 z-50 bg-royal-velvet flex flex-col items-center justify-center p-5 text-center">
+    <div class="royal-card ornate-inner-border rounded-3xl p-7 sm:p-10 max-w-md w-full flex flex-col items-center relative overflow-hidden">
+      <div class="w-full py-2.5 px-4 mb-5 rounded-xl bg-red-950/90 border-y border-amber-400/50">
+        <p class="font-script text-3xl sm:text-4xl text-amber-200 tracking-wide" id="curtain-ribbon-names">
+          Lợi &amp; Trang
+        </p>
+      </div>
+
+      <p class="font-serif-display uppercase tracking-[0.28em] text-amber-200 text-lg sm:text-xl font-semibold leading-snug">
+        SAVE<br/>THE<br/>DATE
+      </p>
+      <p class="font-serif-display text-sm sm:text-base tracking-[0.22em] text-amber-300 mt-1 mb-5" id="curtain-date-dot">
+        17.12.2026
+      </p>
+
+      <div class="w-full border-b border-dotted border-amber-300/50 pb-2 mb-6">
+        <p class="text-xs text-amber-200/80 mb-1">Kính gửi:</p>
+        <p id="curtain-guest-name" class="font-serif-display text-xl sm:text-2xl font-semibold text-amber-100 italic">
+          Quý Khách
+        </p>
+      </div>
+
+      <button onclick="openInvitation()" class="wax-seal-btn w-20 h-20 rounded-full flex flex-col items-center justify-center border-2 border-amber-100/80 text-red-950 cursor-pointer mb-3">
+        <span class="font-serif-display text-2xl font-bold leading-none">囍</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider mt-1">Mở Thiệp</span>
+      </button>
+
+      <p class="text-[11px] text-amber-200/75">Chạm vào ấn triện để mở thiệp</p>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH: CUỘN DỌC LIỀN MẠCH TỪ TRÊN XUỐNG DƯỚI -->
+  <main id="pages-wrapper">
+    <div class="wedding-scroll-container">
+
+      <!-- ==================== PHẦN 1: LỄ THÀNH HÔN (MẶT ĐỎ HOÀNG GIA NHÀ TRAI) ==================== -->
+      <section class="royal-card ornate-inner-border rounded-3xl p-5 sm:p-8 max-w-lg w-full text-center">
+        <div class="w-10 h-10 mx-auto mb-3 rounded-full border border-amber-400/50 bg-red-950/80 flex items-center justify-center">
+          <span class="font-serif-display text-xl text-gold-foil font-bold">囍</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-left sm:text-center border-b border-amber-400/30 pb-4 mb-4">
+          <div>
+            <p class="text-[10px] uppercase tracking-widest text-amber-300/85 mb-1">Nhà Trai</p>
+            <p id="view-groomFather" class="font-serif-display text-sm sm:text-base font-bold text-amber-100 uppercase leading-snug">
+              Ông Nguyễn Văn Lê
+            </p>
+            <p id="view-groomMother" class="font-serif-display text-sm sm:text-base font-bold text-amber-100 uppercase leading-snug">
+              Bà Nguyễn Thị Hoa
+            </p>
+            <p id="view-groomAddress" class="font-serif-display italic text-[11px] sm:text-xs text-amber-200/80 mt-1 leading-relaxed">
+              Số 14, hẻm 181/28/11 Thôn Đại Bản, Xã Thuận An, TP. Hà Nội
+            </p>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-widest text-amber-300/85 mb-1">Nhà Gái</p>
+            <p id="view-brideFather" class="font-serif-display text-sm sm:text-base font-bold text-amber-100 uppercase leading-snug">
+              &nbsp;
+            </p>
+            <p id="view-brideMother" class="font-serif-display text-sm sm:text-base font-bold text-amber-100 uppercase leading-snug">
+              Bà Nguyễn Thị Nước
+            </p>
+            <p id="view-brideAddress" class="font-serif-display italic text-[11px] sm:text-xs text-amber-200/80 mt-1 leading-relaxed">
+              Số 27, ngách 191/15, Thôn Kim Sơn, Xã Thuận An, TP.Hà Nội
+            </p>
+          </div>
+        </div>
+
+        <p class="font-serif-display italic text-xs sm:text-sm text-amber-200/90">
+          Trân trọng báo tin Lễ Thành Hôn của hai con tôi
+        </p>
+
+        <div class="my-4 py-2 relative">
+          <div class="flex items-center justify-center gap-2 text-amber-300/75 mb-1">
+            <span class="h-px w-12 sm:w-16 bg-gradient-to-r from-transparent to-amber-300/80"></span>
+            <span class="text-[10px]">✦</span>
+            <span class="h-px w-12 sm:w-16 bg-gradient-to-l from-transparent to-amber-300/80"></span>
+          </div>
+
+          <h1 id="view-groomNameFull" class="font-calligraphy couple-name-luxury text-5xl sm:text-6xl font-normal tracking-wide leading-[1.2] px-2 py-0.5">
+            Văn Lợi
+          </h1>
+
+          <div class="flex items-center justify-center gap-3 my-0.5">
+            <span class="h-px w-8 bg-gradient-to-r from-transparent to-amber-400/60"></span>
+            <span class="font-calligraphy text-3xl sm:text-4xl text-amber-200 drop-shadow">&amp;</span>
+            <span class="h-px w-8 bg-gradient-to-l from-transparent to-amber-400/60"></span>
+          </div>
+
+          <h1 id="view-brideNameFull" class="font-calligraphy couple-name-luxury text-5xl sm:text-6xl font-normal tracking-wide leading-[1.2] px-2 py-0.5">
+            Quỳnh Trang
+          </h1>
+
+          <div class="flex items-center justify-center gap-2 text-amber-300/75 mt-1">
+            <span class="h-px w-12 sm:w-16 bg-gradient-to-r from-transparent to-amber-300/80"></span>
+            <span class="text-[10px]">✦</span>
+            <span class="h-px w-12 sm:w-16 bg-gradient-to-l from-transparent to-amber-300/80"></span>
+          </div>
+        </div>
+
+        <div class="my-4 flex items-center justify-center">
+          <div class="relative inline-flex items-baseline justify-center font-serif-display text-gold-foil select-none">
+            <span id="view-groomInitial" class="text-6xl sm:text-7xl font-bold tracking-tight">L</span>
+            <span class="font-script text-3xl sm:text-4xl text-amber-300 mx-1.5 -translate-y-2">&amp;</span>
+            <span id="view-brideInitial" class="text-6xl sm:text-7xl font-bold tracking-tight">T</span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-amber-400/30">
+          <p id="view-ceremonyVenue" class="font-serif-display italic text-xs sm:text-sm text-amber-200/90">
+            Được cử hành tại Tư Gia Nhà Trai vào lúc
+          </p>
+          <p id="view-ceremonyHour" class="font-serif-display text-2xl sm:text-3xl font-bold text-amber-100 tracking-widest mt-1">
+            07 : 00
+          </p>
+          <p id="view-ceremonyDate" class="font-serif-display text-xl sm:text-2xl font-bold text-amber-200 tracking-wider">
+            17.12.2026
+          </p>
+          <p id="view-ceremonyLunar" class="font-serif-display italic text-xs sm:text-sm text-amber-200/85 mt-1">
+            Tức ngày 09 tháng 11 năm Bính Ngọ
+          </p>
+        </div>
+      </section>
+
+      <!-- Dải ngăn cách trang trí giữa 2 mặt thiệp -->
+      <div class="flex items-center justify-center gap-3 text-amber-300/70 w-full max-w-xs">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/60"></span>
+        <span class="font-serif-display text-base">❖ 囍 ❖</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/60"></span>
+      </div>
+
+      <!-- ==================== PHẦN 2: THIỆP MỜI TIỆC CƯỚI NHÀ TRAI ==================== -->
+      <section class="ivory-card rounded-3xl p-6 sm:p-9 max-w-lg w-full text-center relative overflow-hidden">
+        <div class="absolute right-3 top-1/2 -translate-y-1/2 font-serif-display text-[130px] sm:text-[160px] text-red-900/[0.06] pointer-events-none select-none leading-none">
+          囍
+        </div>
+
+        <div class="relative z-10">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold tracking-[0.22em] text-red-950 uppercase">
+            THIỆP MỜI
+          </h2>
+          <p class="font-serif-display italic text-sm sm:text-base text-red-900/90 mt-1">
+            Trân trọng kính mời:
+          </p>
+
+          <div class="my-3 py-1.5 border-b border-dotted border-red-900/50 max-w-xs mx-auto">
+            <p id="page2-guest-name" class="font-serif-display text-lg sm:text-xl font-bold text-red-950">
+              Quý Khách
+            </p>
+          </div>
+
+          <p class="font-serif-display italic text-sm sm:text-base text-red-900/90 leading-relaxed">
+            Tới dự buổi tiệc chung vui<br/>cùng gia đình tôi
+          </p>
+
+          <p class="font-serif-display text-xs uppercase tracking-[0.25em] text-red-900/80 mt-4">
+            TẠI
+          </p>
+          <h3 id="view-receptionVenue" class="font-serif-display text-xl sm:text-2xl font-bold text-red-950 uppercase tracking-wide mt-0.5">
+            TƯ GIA NHÀ TRAI
+          </h3>
+          <p id="view-receptionAddress" class="font-serif-display italic text-xs sm:text-sm text-red-900/90 mt-1 max-w-sm mx-auto leading-relaxed">
+            Số 14, hẻm 181/28/11 Thôn Đại Bản, Xã Thuận An, TP. Hà Nội
+          </p>
+
+          <div class="my-5 py-3 border-y border-red-900/25 grid grid-cols-2 items-center max-w-xs mx-auto">
+            <div class="border-r border-red-900/25 pr-3">
+              <p id="view-receptionWeekday" class="font-serif-display text-xs sm:text-sm text-red-900">Thứ Tư</p>
+              <p id="view-receptionDay" class="font-serif-display text-3xl sm:text-4xl font-bold text-red-950 leading-none my-1">16</p>
+              <p id="view-receptionMonthYear" class="font-serif-display text-xs sm:text-sm text-red-900">Tháng 12<br/>2026</p>
+            </div>
+            <div class="pl-3">
+              <p class="font-serif-display text-xs sm:text-sm text-red-900 mb-1">Vào lúc</p>
+              <p id="view-receptionHour" class="font-serif-display text-2xl sm:text-3xl font-bold text-red-950 tracking-wider">
+                16:00
+              </p>
+            </div>
+          </div>
+
+          <p id="view-receptionLunar" class="font-serif-display italic text-xs sm:text-sm text-red-900/90">
+            Tức ngày 08 tháng 11 năm Bính Ngọ
+          </p>
+
+          <p class="font-serif-display italic text-xs sm:text-sm text-red-950/90 mt-4 leading-relaxed">
+            Sự hiện diện của Quý khách<br/>
+            là niềm vinh hạnh cho gia đình tôi!<br/>
+            <span class="font-semibold not-italic">Rất hân hạnh được đón tiếp!</span>
+          </p>
+          <p class="font-serif-display text-sm font-bold text-red-950 mt-2">
+            Kính mời!
+          </p>
+
+          <div class="mt-4 pt-3 border-t border-red-900/15 flex items-center justify-center gap-3">
+            <a id="view-mapLink" href="https://www.google.com/maps/search/?api=1&query=S%E1%BB%91+14%2C+h%E1%BA%BBm+181%2F28%2F11+Th%C3%B4n+%C4%90%E1%BA%A1i+B%E1%BA%A3n%2C+X%C3%A3+Thu%E1%BA%ADn+An%2C+TP.+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-900 text-amber-100 hover:bg-red-800 text-xs font-medium transition shadow">
+              <span>📍</span>
+              <span>Chỉ Đường Nhà Trai (Google Maps)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <audio id="bg-mp3-audio" src="./nhac.mp3" loop preload="auto"></audio>
+
+  <!-- CÔNG CỤ TẠO LINK MỜI KHÁCH NHANH (CHỈ HIỆN KHI THÊM ?tao=1 VÀO LINK) -->
+  <div id="quick-guest-bar" class="hidden fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-4 bg-red-950/95 border-t-2 border-amber-400/70 backdrop-blur-md shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+    <div class="max-w-lg mx-auto flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">⚡ Tạo Link Mời Khách Nhanh (Nhà Trai)</span>
+        <span id="quick-copy-status" class="text-[11px] font-semibold text-emerald-300 opacity-0 transition-opacity">✓ Đã Copy Link!</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="quick-guest-input" type="text" placeholder="Nhập tên khách (VD: Gia Đình Bác Hùng)..."
+          oninput="handleQuickGuestInput()"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();copyQuickGuestLink();}"
+          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/60 text-amber-50 placeholder-amber-200/45 text-sm focus:outline-none focus:border-amber-300" />
+        <button type="button" onclick="copyQuickGuestLink()"
+          class="btn-gold-shimmer px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer">
+          📋 Copy &amp; Tiếp
+        </button>
+      </div>
+      <p id="quick-guest-preview-url" class="text-[11px] text-amber-200/75 truncate select-all"></p>
+    </div>
+  </div>
+
+  <script>
+    const GROOM_DATA = {
+      ribbonNames: "Lợi & Trang",
+      heroDateDot: "17.12.2026",
+      defaultGuest: "Quý Khách",
+      groomFather: "Ông Nguyễn Văn Lê",
+      groomMother: "Bà Nguyễn Thị Hoa",
+      groomAddress: "Số 14, hẻm 181/28/11 Thôn Đại Bản, Xã Thuận An, TP. Hà Nội",
+      brideFather: "",
+      brideMother: "Bà Nguyễn Thị Nước",
+      brideAddress: "Số 27, ngách 191/15, Thôn Kim Sơn, Xã Thuận An, TP.Hà Nội",
+      groomNameFull: "Văn Lợi",
+      brideNameFull: "Quỳnh Trang",
+      groomInitial: "L",
+      brideInitial: "T",
+      ceremonyVenue: "Được cử hành tại Tư Gia Nhà Trai vào lúc",
+      ceremonyHour: "07 : 00",
+      ceremonyDate: "17.12.2026",
+      ceremonyLunar: "Tức ngày 09 tháng 11 năm Bính Ngọ",
+      receptionVenue: "TƯ GIA NHÀ TRAI",
+      receptionWeekday: "Thứ Tư",
+      receptionDay: "16",
+      receptionMonthYear: "Tháng 12\n2026",
+      receptionHour: "16:00",
+      receptionLunar: "Tức ngày 08 tháng 11 năm Bính Ngọ",
+      mapQuery: "Số 14, hẻm 181/28/11 Thôn Đại Bản, Xã Thuận An, TP. Hà Nội",
+      songTitle: "Cưới Nhau Đi (Yes I Do)",
+      songUrl: "./nhac.mp3"
+    };
+
+    const weddingData = GROOM_DATA;
+    let isMusicPlaying = false;
+    let toneLoop = null;
+    let tonePiano = null;
+    let toneStrings = null;
+    let toneBell = null;
+
+    // 1. Hiệu ứng trái tim bay nhẹ nhàng lấp lánh
+    function initParticles() {
+      const canvas = document.getElementById("petal-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const heartColors = [
+        "rgba(252, 230, 148, 0.72)",
+        "rgba(244, 114, 182, 0.65)",
+        "rgba(251, 113, 133, 0.68)",
+        "rgba(253, 224, 71, 0.62)"
+      ];
+
+      const hearts = Array.from({ length: 28 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 8 + 6,
+        speedY: Math.random() * 0.65 + 0.3,
+        swayAmp: Math.random() * 1.2 + 0.4,
+        swaySpeed: Math.random() * 0.02 + 0.01,
+        phase: Math.random() * Math.PI * 2,
+        rotation: (Math.random() - 0.5) * 0.5,
+        rotSpeed: (Math.random() - 0.5) * 0.015,
+        color: heartColors[Math.floor(Math.random() * heartColors.length)]
+      }));
+
+      function drawHeart(x, y, size, rotation, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        hearts.forEach((h) => {
+          h.y += h.speedY;
+          h.phase += h.swaySpeed;
+          h.x += Math.sin(h.phase) * h.swayAmp;
+          h.rotation += h.rotSpeed;
+
+          if (h.y > height + 20) {
+            h.y = -20;
+            h.x = Math.random() * width;
+          }
+          if (h.x > width + 20) h.x = -20;
+          if (h.x < -20) h.x = width + 20;
+
+          drawHeart(h.x, h.y, h.size, h.rotation, h.color);
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // 2. Đồng bộ kích thước khung nhìn
+    function syncViewportDimensions() {
+      const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty("--app-height", `${vh}px`);
+    }
+
+    // 3. Nhạc nền mặc định: Cưới Nhau Đi (Yes I Do - Piano & Giao Hưởng)
+    function updateMusicUI() {
+      const icon = document.getElementById("music-icon");
+      const label = document.getElementById("music-label");
+      if (icon) icon.textContent = isMusicPlaying ? "🎶" : "🎵";
+      if (label) {
+        label.textContent = isMusicPlaying
+          ? `${weddingData.songTitle || "Cưới Nhau Đi (Yes I Do)"}`
+          : "Bật Nhạc";
+      }
+    }
+
+    async function startBackgroundMusic() {
+      const mp3El = document.getElementById("bg-mp3-audio");
+      if (weddingData.songUrl && weddingData.songUrl.trim() !== "") {
+        try {
+          if (mp3El.src !== weddingData.songUrl.trim()) {
+            mp3El.src = weddingData.songUrl.trim();
+          }
+          await mp3El.play();
+          isMusicPlaying = true;
+          updateMusicUI();
+          return;
+        } catch (err) {
+          console.warn("Chuyển sang giai điệu Cưới Nhau Đi tích hợp:", err);
+        }
+      }
+
+      try {
+        if (typeof Tone !== "undefined") {
+          await Tone.start();
+          if (!tonePiano) {
+            const reverb = new Tone.Reverb({ decay: 3.2, wet: 0.4 }).toDestination();
+
+            tonePiano = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: "triangle" },
+              envelope: { attack: 0.03, decay: 0.4, sustain: 0.45, release: 1.8 }
+            }).connect(reverb);
+            tonePiano.volume.value = -7;
+
+            toneStrings = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: "sine" },
+              envelope: { attack: 0.45, decay: 0.5, sustain: 0.7, release: 2.4 }
+            }).connect(reverb);
+            toneStrings.volume.value = -13;
+
+            toneBell = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: "sine" },
+              envelope: { attack: 0.01, decay: 0.7, sustain: 0.1, release: 2.5 }
+            }).connect(reverb);
+            toneBell.volume.value = -15;
+          }
+
+          if (!toneLoop) {
+            const cuoiNhauDiSteps = [
+              { melody: "G5", pad: ["C4", "E4", "G4"], bell: "C6", dur: "8n" },
+              { melody: "E5", pad: null, bell: null, dur: "8n" },
+              { melody: "D5", pad: null, bell: null, dur: "8n" },
+              { melody: "C5", pad: null, bell: "G5", dur: "4n" },
+              null,
+              { melody: "D5", pad: ["G3", "B3", "D4"], bell: null, dur: "8n" },
+              { melody: "E5", pad: null, bell: null, dur: "8n" },
+              { melody: "G5", pad: null, bell: "D6", dur: "4n" },
+              null,
+              { melody: "E5", pad: ["C4", "G4", "C5"], bell: null, dur: "8n" },
+              { melody: "E5", pad: null, bell: null, dur: "8n" },
+              { melody: "D5", pad: null, bell: null, dur: "8n" },
+              { melody: "C5", pad: null, bell: null, dur: "8n" },
+              { melody: "D5", pad: ["G3", "D4", "B4"], bell: null, dur: "8n" },
+              { melody: "E5", pad: null, bell: null, dur: "8n" },
+              { melody: "D5", pad: null, bell: "B5", dur: "4n" },
+              null,
+              { melody: "C5", pad: ["A3", "E4", "A4"], bell: null, dur: "8n" },
+              { melody: "C5", pad: null, bell: null, dur: "8n" },
+              { melody: "B4", pad: null, bell: null, dur: "8n" },
+              { melody: "A4", pad: null, bell: null, dur: "8n" },
+              { melody: "B4", pad: ["E3", "B3", "G4"], bell: null, dur: "8n" },
+              { melody: "C5", pad: null, bell: null, dur: "8n" },
+              { melody: "G4", pad: null, bell: "E5", dur: "4n" },
+              null,
+              { melody: "G5", pad: ["F3", "C4", "A4"], bell: "F6", dur: "4n" },
+              { melody: "A5", pad: null, bell: null, dur: "8n" },
+              { melody: "G5", pad: null, bell: null, dur: "8n" },
+              { melody: "E5", pad: ["C4", "G4", "E5"], bell: "E6", dur: "4n" },
+              { melody: "D5", pad: null, bell: null, dur: "8n" },
+              { melody: "C5", pad: null, bell: null, dur: "8n" },
+              { melody: "D5", pad: ["D3", "A3", "F4"], bell: "D6", dur: "4n" },
+              { melody: "E5", pad: null, bell: null, dur: "8n" },
+              { melody: "D5", pad: null, bell: null, dur: "8n" },
+              { melody: "C5", pad: ["G3", "D4", "B4"], bell: "G5", dur: "2n" },
+              null, null,
+              { melody: "E5", pad: ["F3", "C4", "A4"], bell: "A5", dur: "4n" },
+              { melody: "F5", pad: null, bell: null, dur: "8n" },
+              { melody: "G5", pad: null, bell: "C6", dur: "4n" },
+              { melody: "E5", pad: ["G3", "D4", "B4"], bell: "B5", dur: "8n" },
+              { melody: "D5", pad: null, bell: null, dur: "8n" },
+              { melody: "C5", pad: ["C4", "E4", "G4", "C5"], bell: "C6", dur: "2n" },
+              null, null, null
+            ];
+
+            let step = 0;
+            toneLoop = new Tone.Loop((time) => {
+              const item = cuoiNhauDiSteps[step % cuoiNhauDiSteps.length];
+              if (item) {
+                if (item.melody) {
+                  tonePiano.triggerAttackRelease(item.melody, item.dur, time);
+                }
+                if (item.pad) {
+                  toneStrings.triggerAttackRelease(item.pad, "2n", time);
+                }
+                if (item.bell) {
+                  toneBell.triggerAttackRelease(item.bell, "4n", time);
+                }
+              }
+              step++;
+            }, "8n");
+          }
+
+          toneLoop.start(0);
+          Tone.Transport.bpm.value = 78;
+          Tone.Transport.start();
+          isMusicPlaying = true;
+          updateMusicUI();
+        }
+      } catch (e) {
+        console.warn("Audio init skipped:", e);
+      }
+    }
+
+    function stopBackgroundMusic() {
+      const mp3El = document.getElementById("bg-mp3-audio");
+      if (mp3El) mp3El.pause();
+      if (typeof Tone !== "undefined") {
+        Tone.Transport.stop();
+      }
+      isMusicPlaying = false;
+      updateMusicUI();
+    }
+
+    function toggleBackgroundMusic() {
+      if (isMusicPlaying) stopBackgroundMusic();
+      else startBackgroundMusic();
+    }
+
+    // 4. Toàn màn hình
+    function toggleFullScreenMode() {
+      const docEl = document.documentElement;
+      if (!document.fullscreenElement && !docEl.classList.contains("pseudo-fullscreen")) {
+        if (docEl.requestFullscreen) {
+          docEl.requestFullscreen().catch(() => docEl.classList.add("pseudo-fullscreen"));
+        } else {
+          docEl.classList.add("pseudo-fullscreen");
+        }
+      } else {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        docEl.classList.remove("pseudo-fullscreen");
+      }
+      setTimeout(syncViewportDimensions, 150);
+    }
+
+    // 5. Mở phong bì thiệp & phát nhạc
+    function openInvitation() {
+      const curtain = document.getElementById("intro-curtain");
+      if (curtain) curtain.classList.add("opened");
+      const wrapper = document.getElementById("pages-wrapper");
+      if (wrapper) wrapper.scrollTop = 0;
+      syncViewportDimensions();
+      if (!isMusicPlaying) startBackgroundMusic();
+    }
+
+    // 6. Hiển thị dữ liệu lên thiệp
+    function renderWeddingData() {
+      const ribbonEl = document.getElementById("curtain-ribbon-names");
+      if (ribbonEl) ribbonEl.textContent = weddingData.ribbonNames;
+      const dateDotEl = document.getElementById("curtain-date-dot");
+      if (dateDotEl) dateDotEl.textContent = weddingData.heroDateDot;
+
+      const groomFatherEl = document.getElementById("view-groomFather");
+      if (groomFatherEl) groomFatherEl.innerHTML = weddingData.groomFather.trim() ? weddingData.groomFather : "&nbsp;";
+      document.getElementById("view-groomMother").textContent = weddingData.groomMother;
+      document.getElementById("view-groomAddress").textContent = weddingData.groomAddress;
+
+      const brideFatherEl = document.getElementById("view-brideFather");
+      if (brideFatherEl) brideFatherEl.innerHTML = weddingData.brideFather.trim() ? weddingData.brideFather : "&nbsp;";
+      document.getElementById("view-brideMother").textContent = weddingData.brideMother;
+      document.getElementById("view-brideAddress").textContent = weddingData.brideAddress;
+
+      document.getElementById("view-groomNameFull").textContent = weddingData.groomNameFull;
+      document.getElementById("view-brideNameFull").textContent = weddingData.brideNameFull;
+      document.getElementById("view-groomInitial").textContent = weddingData.groomInitial;
+      document.getElementById("view-brideInitial").textContent = weddingData.brideInitial;
+
+      document.getElementById("view-ceremonyVenue").textContent = weddingData.ceremonyVenue;
+      document.getElementById("view-ceremonyHour").textContent = weddingData.ceremonyHour;
+      document.getElementById("view-ceremonyDate").textContent = weddingData.ceremonyDate;
+      document.getElementById("view-ceremonyLunar").textContent = weddingData.ceremonyLunar;
+
+      document.getElementById("view-receptionVenue").textContent = weddingData.receptionVenue;
+      document.getElementById("view-receptionAddress").textContent = weddingData.groomAddress;
+      document.getElementById("view-receptionWeekday").textContent = weddingData.receptionWeekday;
+      document.getElementById("view-receptionDay").textContent = weddingData.receptionDay;
+      document.getElementById("view-receptionMonthYear").innerHTML = (weddingData.receptionMonthYear || "").replace(/\n/g, "<br/>");
+      document.getElementById("view-receptionHour").textContent = weddingData.receptionHour;
+      document.getElementById("view-receptionLunar").textContent = weddingData.receptionLunar;
+
+      const mapLink = document.getElementById("view-mapLink");
+      if (mapLink) {
+        const rawMap = (weddingData.mapQuery || weddingData.groomAddress || "").trim();
+        mapLink.href = rawMap.startsWith("http")
+          ? rawMap
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rawMap)}`;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const guestParam = params.get("guest");
+      const guestDisplay = guestParam && guestParam.trim() ? guestParam.trim() : weddingData.defaultGuest;
+      const curtainGuest = document.getElementById("curtain-guest-name");
+      const page2Guest = document.getElementById("page2-guest-name");
+      if (curtainGuest) curtainGuest.textContent = guestDisplay;
+      if (page2Guest) page2Guest.textContent = guestDisplay;
+    }
+
+    // 6.5. Công cụ tạo link mời khách nhanh liên tục (?tao=1)
+    function buildQuickGuestUrl(rawName) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("tao");
+      const trimmed = (rawName || "").trim();
+      if (trimmed) {
+        url.searchParams.set("guest", trimmed);
+      } else {
+        url.searchParams.delete("guest");
+      }
+      return url.toString();
+    }
+
+    function handleQuickGuestInput() {
+      const input = document.getElementById("quick-guest-input");
+      const preview = document.getElementById("quick-guest-preview-url");
+      if (!input || !preview) return;
+      const val = input.value.trim();
+      const guestText = val || weddingData.defaultGuest;
+      const curtainGuest = document.getElementById("curtain-guest-name");
+      const page2Guest = document.getElementById("page2-guest-name");
+      if (curtainGuest) curtainGuest.textContent = guestText;
+      if (page2Guest) page2Guest.textContent = guestText;
+      preview.textContent = buildQuickGuestUrl(val);
+    }
+
+    function copyQuickGuestLink() {
+      const input = document.getElementById("quick-guest-input");
+      const status = document.getElementById("quick-copy-status");
+      if (!input) return;
+      const linkToCopy = buildQuickGuestUrl(input.value);
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = linkToCopy;
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+
+      if (status) {
+        status.style.opacity = "1";
+        clearTimeout(window._quickCopyTimer);
+        window._quickCopyTimer = setTimeout(() => {
+          status.style.opacity = "0";
+        }, 1800);
+      }
+      input.select();
+      input.focus();
+    }
+
+    function initQuickGuestBar() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tao") === "1") {
+        const bar = document.getElementById("quick-guest-bar");
+        if (bar) bar.classList.remove("hidden");
+        handleQuickGuestInput();
+      }
+    }
+
+    // 7. Khởi chạy
+    window.addEventListener("DOMContentLoaded", () => {
+      syncViewportDimensions();
+      window.addEventListener("resize", syncViewportDimensions);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncViewportDimensions);
+      }
+
+      renderWeddingData();
+      initQuickGuestBar();
+      updateMusicUI();
+      initParticles();
+    });
+  </script>
+</body>
+</html>
